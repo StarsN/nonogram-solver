@@ -635,13 +635,12 @@ const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 let setWorkLeft = SET_WORK_BUDGET;
 for (const id of readdirSync(I).sort()) {
   const puzzle = parsePuzzle(readFileSync(join(I, id, 'puzzle.txt'), 'utf8'));
-  const t0 = DEBUG ? Date.now() : 0;
   const budget = Math.min(budgetFor(puzzle), Math.max(setWorkLeft, MIN_PUZZLE_BUDGET));
   const solver = new Solver(puzzle, budget);
   const { grid, solved, status } = solver.solve();
   setWorkLeft -= solver.spent;
   if (DEBUG) {
-    console.error(`${id} ${puzzle.width}x${puzzle.height} ${solved ? 'SOLVED' : status} work=${solver.spent} budget=${budget} ms=${Date.now() - t0}`);
+    console.error(`${id} ${puzzle.width}x${puzzle.height} ${solved ? 'SOLVED' : status} work=${solver.spent} budget=${budget}`);
   }
   mkdirSync(join(O, id), { recursive: true });
   writeFileSync(join(O, id, 'solution.txt'), gridText(puzzle, grid));
